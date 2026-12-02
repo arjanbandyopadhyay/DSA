@@ -1,20 +1,18 @@
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
-      vector<int>positive;
-      vector<int>negative;
-      for(auto it:nums){
-        if(it>0){
-            positive.push_back(it);
+       int n=nums.size();
+       vector<int>ans(n,0);
+       int ps=0,ng=1;
+       for(int i=0;i<n;i++){
+        if(nums[i] > 0){
+            ans[ps]=nums[i];
+            ps+=2;
         }else{
-             negative.push_back(it);
+            ans[ng]=nums[i];
+            ng+=2;
         }
-      }
-      vector<int>ans;
-      for(int i=0;i<positive.size();i++){
-        ans.push_back(positive[i]);
-        ans.push_back(negative[i]);
-      }
-      return ans;  
+       }
+       return ans; 
     }
 };
