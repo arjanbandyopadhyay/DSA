@@ -1,39 +1,39 @@
 class Solution {
 public:
     vector<vector<int>> insert(vector<vector<int>>& nums, vector<int>& newInterval) {
-     int start=newInterval[0];
-     int end=newInterval[1];
-     vector<vector<int>>ans;
-     bool inserted = false;
-
-for(int i=0;i<nums.size();i++){
-    if(!inserted && nums[i][0] > start){
-        ans.push_back({start,end});
-        inserted = true;
-    }
-    ans.push_back(nums[i]);
-}
-
-if(!inserted){
-    ans.push_back({start,end});
-}
-     vector<int>temp;
-     vector<vector<int>>res;
-     for(int i=0;i<ans.size();i++){
-        int s=ans[i][0];
-        int e=ans[i][1];
-       if(temp.empty()){
-        temp.push_back(s);
-        temp.push_back(e);
-       }else if( temp[0] < s && temp[1] < s){
-        res.push_back(temp);
-        temp[0]=s;
-        temp[1]=e;
-       }else if( temp[0] <= s && temp[1] >= s && temp[1] < e){
-        temp[1]=e;
+       int s=newInterval[0];
+       int e=newInterval[1];
+       int pre=0;
+       vector<vector<int>>ans;
+       while(pre<nums.size()){
+        int end=nums[pre][1];
+        if(end >= s){
+            break;
+        }
+        ans.push_back(nums[pre]);
+            pre++;
        }
-     }
-     res.push_back(temp);
-     return res;  
+       
+      vector<int>temp={s,e};
+      for(int i=pre;i<nums.size();i++){
+        int start=nums[i][0];
+        int end=nums[i][1];
+        if(temp[0] > start){
+            temp[0]=start;
+            temp[1] = max(temp[1], end);
+            
+        }
+        else if(temp[0] <= start && temp[1] >= start && temp[1] < end ){
+            temp[1]=end;
+        }
+        else if(temp[0] < start && temp[1] < start){
+            ans.push_back(temp);
+            temp[0]=start;
+            temp[1]=end;
+        }
+      }
+      ans.push_back(temp);
+      return ans;
+
     }
 };
