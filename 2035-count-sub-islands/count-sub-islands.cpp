@@ -9,7 +9,6 @@ public:
         }
         if(grid1[i][j]!=1 && grid2[i][j]==1){
             check=true;
-            return;
             }
          vis[i][j]=true;
         dfs(grid1,grid2,vis,i-1,j,check);
