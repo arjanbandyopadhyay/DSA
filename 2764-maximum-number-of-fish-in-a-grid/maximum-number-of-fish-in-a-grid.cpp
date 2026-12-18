@@ -1,34 +1,45 @@
 class Solution {
 public:
-    void dfs(vector<vector<int>>& grid,vector<vector<bool>>&vis,int i,int j,int &cnt){
-        int n=grid.size();
-        int m=grid[0].size();
-        if(i<0 || i>=n || j<0 || j>=m || vis[i][j] || grid[i][j] <=0){
-            return;
-        }
-        cnt+=grid[i][j];
-        vis[i][j]=true;
-        dfs(grid,vis,i-1,j,cnt);
-        dfs(grid,vis,i,j+1,cnt);
-        dfs(grid,vis,i+1,j,cnt);
-        dfs(grid,vis,i,j-1,cnt);
-    }
-
-
     int findMaxFish(vector<vector<int>>& grid) {
       int n=grid.size();
       int m=grid[0].size();
-      vector<vector<bool>>vis(n,vector<bool>(m,false));
       int ans=0;
+      queue<pair<pair<int,int>,int>>q;
+      vector<vector<bool>>vis(n,vector<bool>(m,false));
       for(int i=0;i<n;i++){
         for(int j=0;j<m;j++){
+            int cnt=0;
             if(grid[i][j] > 0 && !vis[i][j]){
-                int maxi=0;
-                dfs(grid,vis,i,j,maxi);
-                ans=max(maxi,ans);
+                q.push({{i,j},grid[i][j]});
+                 vis[i][j]=true;
+
+                while(!q.empty()){
+        int i=q.front().first.first;
+        int j=q.front().first.second;
+        int val=q.front().second;
+        cnt+=val;
+        q.pop();
+        ans=max(cnt,ans);
+        if(i-1>=0 && !vis[i-1][j] && grid[i-1][j] > 0){
+            vis[i-1][j]=true;
+            q.push({{i-1,j},grid[i-1][j]});
+        }
+        if(j-1>=0 && !vis[i][j-1] && grid[i][j-1] > 0){
+            vis[i][j-1]=true;
+            q.push({{i,j-1},grid[i][j-1]});
+        }if(i+1< n && !vis[i+1][j] && grid[i+1][j] > 0){
+            vis[i+1][j]=true;
+            q.push({{i+1,j},grid[i+1][j]});
+        }if(j+1<m && !vis[i][j+1] && grid[i][j+1] > 0){
+            vis[i][j+1]=true;
+            q.push({{i,j+1},grid[i][j+1]});
+        }
+      }
             }
         }
       }
-      return ans;  
+
+      
+      return ans;
     }
 };
