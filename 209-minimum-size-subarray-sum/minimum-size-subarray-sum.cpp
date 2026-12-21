@@ -6,16 +6,12 @@ public:
         int ans=INT_MAX;
         while(i<=j && j<nums.size()){
             sum+=nums[j];
-            while(sum>target && i<=j){
+            while(sum>=target && i<=j){
                 sum-=nums[i];
                 ans=min(ans,j-i+1);
                 i++;
             }
-            if(sum==target){
-                ans=min(ans,j-i+1);
-                sum=nums[j];
-                i=j;
-            }
+            
             j++;
         }
         return ans==INT_MAX ? 0 : ans ;
