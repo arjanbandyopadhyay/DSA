@@ -1,40 +1,26 @@
 class Solution {
 public:
     int minPathSum(vector<vector<int>>& grid) {
-        int n = grid.size();
-        int m = grid[0].size();
-
-        queue<pair<pair<int,int>,int>> q;
-        vector<vector<int>> dist(n, vector<int>(m, INT_MAX));
-
-        q.push({{0,0}, grid[0][0]});
-        dist[0][0] = grid[0][0];
-
-        while(!q.empty()) {
-            int pathSum = q.front().second;
-            int i = q.front().first.first;
-            int j = q.front().first.second;
-            q.pop();
-
-            if(pathSum > dist[i][j]) continue;
-            if(i+1 < n) {
-                int newSum = pathSum + grid[i+1][j];
-
-                if(newSum < dist[i+1][j]) {
-                    dist[i+1][j] = newSum;
-                    q.push({{i+1,j}, newSum});
-                }
-            }
-            if(j+1 < m) {
-                int newSum = pathSum + grid[i][j+1];
-
-                if(newSum < dist[i][j+1]) {
-                    dist[i][j+1] = newSum;
-                    q.push({{i,j+1}, newSum});
-                }
-            }
+       queue<pair<pair<int,int>,int>>q;
+       q.push({{0,0},grid[0][0]});
+       int n=grid.size();
+       int m=grid[0].size();
+       vector<vector<int>>ans(n,vector<int>(m,INT_MAX));
+       ans[0][0]=grid[0][0];
+       while(!q.empty()){
+        int pathSum=q.front().second;
+        int i=q.front().first.first;
+        int j=q.front().first.second;
+        q.pop();
+        if(i+1 < n  && pathSum + grid[i+1][j] < ans[i+1][j]){
+            ans[i+1][j]=pathSum+grid[i+1][j];
+            q.push({{i+1,j},pathSum+grid[i+1][j]});
         }
-
-        return dist[n-1][m-1];
+        if(j+1 < m && pathSum + grid[i][j+1] < ans[i][j+1]){
+            ans[i][j+1]=pathSum+grid[i][j+1];
+            q.push({{i,j+1},pathSum+grid[i][j+1]});
+        }
+       }
+       return ans[n-1][m-1];
     }
 };
