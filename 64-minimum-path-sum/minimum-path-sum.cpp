@@ -17,8 +17,6 @@ public:
             q.pop();
 
             if(pathSum > dist[i][j]) continue;
-
-            // Move down
             if(i+1 < n) {
                 int newSum = pathSum + grid[i+1][j];
 
@@ -27,8 +25,6 @@ public:
                     q.push({{i+1,j}, newSum});
                 }
             }
-
-            // Move right
             if(j+1 < m) {
                 int newSum = pathSum + grid[i][j+1];
 
