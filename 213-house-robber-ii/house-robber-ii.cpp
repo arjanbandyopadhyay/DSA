@@ -8,23 +8,23 @@ public:
         }
         return maxi;
      }
-     vector<int>ans(nums.size(),0);
-     ans[0]=nums[0];
-     ans[1]=max(nums[0],nums[1]);
-     for(int i=2;i<ans.size()-1;i++){
-        int first=nums[i]+ans[i-2];
-        int second=ans[i-1];
-        ans[i]=max(first,second);
+     int third1=0;
+     int first=nums[0];
+     int second=max(nums[0],nums[1]);
+     for(int i=2;i<nums.size()-1;i++){
+        third1=max(nums[i]+first,second);
+        first=second;
+        second=third1;
      }
-     vector<int>temp(nums.size()-1,0);
-     temp[0]=nums[1];
-     temp[1]=max(nums[1],nums[2]);
+     int third2=0;
+     first=nums[1];
+     second=max(nums[1],nums[2]);
      for(int i=3;i<nums.size();i++){
-        int first=nums[i]+temp[i-3];
-        int second=temp[i-2];
-        temp[i-1]=max(first,second);
+        third2=max(nums[i]+first,second);
+        first=second;
+        second=third2;
      }
-     return max(ans[nums.size()-2],temp[nums.size()-2]);
+     return max(third1,third2);
 
     } 
 };
