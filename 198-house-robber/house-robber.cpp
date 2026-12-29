@@ -7,14 +7,15 @@ public:
       if(nums.size()==1){
         return nums[0];
       }
-      vector<int>ans(nums.size(),0);  
-      ans[0]=nums[0];
-      ans[1]=max(nums[0],nums[1]);
+        
+      int first=nums[0];
+      int second=max(nums[0],nums[1]);
+      int third=0;
       for(int i=2;i<nums.size();i++){
-        int first=ans[i-2]+nums[i];
-        int second=ans[i-1];
-        ans[i]=max(first,second);
+        third=max(first+nums[i],second);
+        first=second;
+        second=third;
       }
-      return ans[nums.size()-1];
+      return third;
     }
 };
